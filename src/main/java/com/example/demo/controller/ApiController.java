@@ -44,4 +44,18 @@ public class ApiController {
     public ResponseEntity<?> createProfile(@PathVariable Long userId, @RequestBody Profile profile) {
         return ResponseEntity.ok(appService.saveProfile(userId, profile));
     }
+
+    @PostMapping("/register")
+    public ResponseEntity<?> registerUser(@RequestBody User user) {
+        try {
+            User createdUser = appService.registerUser(user);
+            return ResponseEntity.status(201).body(Map.of(
+                    "message", "Registration successful",
+                    "userId", createdUser.getUserId(),
+                    "username", createdUser.getUsername()
+            ));
+        } catch (RuntimeException e) {
+            return ResponseEntity.status(400).body(Map.of("error", e.getMessage()));
+        }
+    }
 }

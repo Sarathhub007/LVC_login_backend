@@ -19,7 +19,7 @@ public class AppService {
     }
 // we get the data from the controller where it  sends the username and the password through this function
     public User authenticate(String username, String password) {
-        Optional<User> userOpt = userRepo.findByUsernameOrEmail(username);
+        Optional<User> userOpt = userRepo.findByUsername(username);
         // if the user is present in the database and the password in the databse and the password given is equal then return
         if (userOpt.isPresent() && userOpt.get().getPassword().equals(password)) {
             return userOpt.get();
@@ -37,5 +37,19 @@ public class AppService {
                 .orElseThrow(() -> new RuntimeException("User not found"));
         profileData.setUser(user);
         return profileRepo.save(profileData);
+    }
+
+
+    public User registerUser(User user) {
+        if (user.getUsername() == null || user.getPassword() == null) {
+            throw new RuntimeException("Username and password are required");
+        }
+        if (userRepo.findByUsername(user.getUsername()).isPresent()) {
+            throw new RuntimeException("Username already exists");
+        }
+
+
+
+        return userRepo.save(user);
     }
 }

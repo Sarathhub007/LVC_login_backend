@@ -9,5 +9,5 @@ import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
     @Query("SELECT u FROM User u WHERE u.username = :login")
-    Optional<User> findByUsernameOrEmail(@Param("login") String username);
+    Optional<User> findByUsername(@Param("login") String username);
 }
